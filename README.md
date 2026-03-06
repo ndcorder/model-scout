@@ -7,6 +7,9 @@ Given a HuggingFace repo, model-scout shows you: architecture, context length, r
 ## Install
 
 ```bash
+pip install model-scout
+
+# Or install from source
 pip install -e .
 ```
 
@@ -17,10 +20,27 @@ pip install -e .
 model-scout Qwen/Qwen3-8B
 
 # List GGUF files with sizes and quantization types
-model-scout Qwen/Qwen3-8B-GGUF --files
+model-scout bartowski/Qwen3-8B-GGUF --files
 
 # Gated models (requires HuggingFace token)
 HF_TOKEN=hf_xxx model-scout meta-llama/Llama-3-8B
+```
+
+### Example Output
+
+```
++-- Qwen/Qwen3-8B ----------------------------------------+
+|  Type:            instruct                               |
+|  Architecture:    qwen3                                  |
+|  Parameters:      8B                                     |
+|  Context Length:   32,768                                |
+|  License:         apache-2.0                             |
+|                                                          |
+|  System Prompt:   "You are Qwen, created by Alibaba..."  |
+|                                                          |
+|  Special Flags:   (none)                                 |
+|  GGUF Variants:   See Qwen/Qwen3-8B-GGUF                |
++----------------------------------------------------------+
 ```
 
 ## What it shows

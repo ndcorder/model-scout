@@ -1,8 +1,8 @@
 """
 Model type detection, flag detection, and system prompt extraction.
 
-Adapted from herd/lib/hf.py with additional extraction logic for
-system prompts, sampling parameters, and architecture details.
+Handles model type detection, flag detection, system prompt extraction,
+sampling parameters, and architecture details.
 """
 
 import re
@@ -339,11 +339,4 @@ def suggest_gguf_repo(repo: str) -> Optional[str]:
         return None
 
     owner, name = repo.split("/", 1) if "/" in repo else ("", repo)
-
-    # Common GGUF publishers
-    suggestions = [
-        f"{owner}/{name}-GGUF",
-        f"bartowski/{name}-GGUF",
-        f"unsloth/{name}-GGUF",
-    ]
-    return suggestions[0]
+    return f"{owner}/{name}-GGUF"
