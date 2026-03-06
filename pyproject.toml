@@ -9,7 +9,12 @@ description = "CLI tool for fetching and displaying HuggingFace model informatio
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.9"
+keywords = ["huggingface", "llm", "gguf", "model-card", "cli"]
 dependencies = ["requests>=2.28"]
+
+[project.urls]
+Homepage = "https://github.com/go-redrock-software/model-scout"
+Repository = "https://github.com/go-redrock-software/model-scout"
 
 [project.scripts]
 model-scout = "model_scout.cli:cli_main"
